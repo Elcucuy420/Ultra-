@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>A.O.W.I Actions HUD • v8.7.2 Pro+</title>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="bot">🤖</span>
+      <div>
+        <h1>A.O.W.I Actions HUD</h1>
+        <small>v8.7.2 Pro+ • offline</small>
+      </div>
+    </div>
+    <div id="status" class="pill ok">Ready</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="grid">
+        <label>Price (Anchor)<input type="number" step="0.01" id="price" placeholder="e.g., 3335.69"></label>
+        <label>ATR(14) • H1<input type="number" step="0.01" id="atr" placeholder="e.g., 6.81"></label>
+        <label>Posture
+          <select id="posture">
+            <option value="classic">Classic+</option>
+            <option value="aggressive">Aggressive</option>
+            <option value="conservative">Conservative</option>
+          </select>
+        </label>
+        <label>H1 Bias
+          <select id="bias">
+            <option value="short">Short</option>
+            <option value="long">Long</option>
+            <option value="neutral">Neutral</option>
+          </select>
+        </label>
+        <label>Spread (pts)<input type="number" step="0.01" id="spread" value="0.30"></label>
+        <label>Commission (pts, both sides)<input type="number" step="0.01" id="commission" value="0.05"></label>
+        <label>View
+          <select id="view">
+            <option value="cards">A.O.W.I Execution (Cards)</option>
+            <option value="table">A.O.W.I Execution (Table)</option>
+          </select>
+        </label>
+        <label class="file">
+          Screenshots (optional • M5/M15/H1/H4)
+          <input type="file" id="shots" multiple accept="image/*">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="analyze" class="primary">Analyze</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+      <p class="tip">
+        Tip: Use <b>H1 ATR(14)</b> as volatility anchor. Screenshots are optional; engine works fully offline with manual inputs.
+        Results auto‑filter trades where <b>TP1 ≤ cost</b> (spread+commission).
+      </p>
+    </section>
+
+    <section class="panel" id="snapshot">
+      <h2>Snapshot</h2>
+      <div id="snapshotBody">No run yet</div>
+    </section>
+
+    <section class="panel" id="logs">
+      <h2>Logs</h2>
+      <pre id="log"></pre>
+    </section>
+
+    <section id="output"></section>
+  </main>
+
+  <script src="aowi.js"></script>
+</body>
+</html>
